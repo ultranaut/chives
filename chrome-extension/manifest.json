@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Archive.ph Submitter",
+  "version": "1.0",
+  "description": "Open the current page in archive.ph to view or archive it.",
+  "permissions": ["scripting", "tabs"],
+  "action": {
+    "default_title": "Archive this page"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["redirect.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
